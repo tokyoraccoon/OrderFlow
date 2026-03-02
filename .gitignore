@@ -1,0 +1,33 @@
+# IDE/editor metadata
+.idea/
+.vscode/
+
+# Node.js dependencies and build/cache output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# Java/Gradle/Maven build output
+.gradle/
+backend/.gradle/
+backend/build/
+backend/target/
+
+# Python cache/env folders
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# General heavy/generated folders
+dist/
+build/
+target/
+coverage/
+.cache/
+tmp/
+temp/

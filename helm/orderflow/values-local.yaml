@@ -1,0 +1,26 @@
+frontend:
+  replicaCount: 1
+  autoscaling:
+    enabled: false
+backend:
+  replicaCount: 1
+  autoscaling:
+    enabled: false
+  env:
+    SPRING_PROFILES_ACTIVE: local
+postgres:
+  storage:
+    storageClass: ""
+mongodb:
+  storage:
+    storageClass: ""
+kafka:
+  storage:
+    storageClass: ""
+zookeeper:
+  storage:
+    storageClass: ""
+ingress:
+  enabled: false
+datadog:
+  enabled: false

@@ -1,0 +1,68 @@
+{{- if .Values.localstack.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "orderflow.fullname" . }}-localstack
+  labels:
+    {{- include "orderflow.labels" . | nindent 4 }}
+    app.kubernetes.io/component: localstack
+spec:
+  type: ClusterIP
+  ports:
+    - port: {{ .Values.localstack.service.port }}
+      targetPort: 4566
+      protocol: TCP
+      name: localstack
+  selector:
+    {{- include "orderflow.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: localstack
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "orderflow.fullname" . }}-localstack
+  labels:
+    {{- include "orderflow.labels" . | nindent 4 }}
+    app.kubernetes.io/component: localstack
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "orderflow.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: localstack
+  template:
+    metadata:
+      labels:
+        {{- include "orderflow.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: localstack
+    spec:
+      containers:
+        - name: localstack
+          image: "{{ .Values.localstack.image.repository }}:{{ .Values.localstack.image.tag }}"
+          imagePullPolicy: {{ .Values.global.imagePullPolicy }}
+          ports:
+            - name: localstack
+              containerPort: 4566
+              protocol: TCP
+          env:
+            - name: SERVICES
+              value: "dynamodb"
+          livenessProbe:
+            httpGet:
+              path: /_localstack/health
+              port: localstack
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 5
+          readinessProbe:
+            httpGet:
+              path: /_localstack/health
+              port: localstack
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            {{- toYaml .Values.localstack.resources | nindent 12 }}
+{{- end }}

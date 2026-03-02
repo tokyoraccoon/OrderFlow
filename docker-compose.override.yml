@@ -1,0 +1,33 @@
+# ──────────────────────────────────────────────────────────────
+# Development overrides
+#
+# This file is automatically picked up by docker compose and
+# layers dev-specific settings on top of docker-compose.yml.
+# ──────────────────────────────────────────────────────────────
+
+services:
+  # ──────────────────────────────────────────────
+  # Frontend - Hot reload via volume mount
+  # ──────────────────────────────────────────────
+  frontend:
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  # ──────────────────────────────────────────────
+  # Backend - Debug mode with remote JVM attach
+  backend:
+    volumes:
+      - ./backend:/app
+    ports:
+      - "5005:5005"
+    environment:
+      - DEBUG_OPTS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+
+  # ──────────────────────────────────────────────
+  # Datadog Agent - Disabled by default in dev;
+  # start with: docker compose --profile monitoring up
+  # ──────────────────────────────────────────────
+  datadog-agent:
+    profiles:
+      - monitoring

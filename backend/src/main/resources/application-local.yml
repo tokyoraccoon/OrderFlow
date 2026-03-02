@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orderflow
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/orderflow
+    redis:
+      host: localhost
+  kafka:
+    bootstrap-servers: localhost:9092
+
+orderflow:
+  dynamodb:
+    endpoint: http://localhost:4566

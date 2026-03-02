@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "orderflow.fullname" . }}-config
+  labels:
+    {{- include "orderflow.labels" . | nindent 4 }}
+data:
+  POSTGRES_DB: {{ .Values.postgres.env.POSTGRES_DB | quote }}
+  POSTGRES_USER: {{ .Values.postgres.env.POSTGRES_USER | quote }}
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://{{ include "orderflow.fullname" . }}-postgres:{{ .Values.postgres.service.port }}/{{ .Values.postgres.env.POSTGRES_DB }}"
+  SPRING_DATA_MONGODB_URI: "mongodb://{{ include "orderflow.fullname" . }}-mongodb:{{ .Values.mongodb.service.port }}/orderflow"
+  SPRING_DATA_REDIS_HOST: "{{ include "orderflow.fullname" . }}-redis"
+  SPRING_DATA_REDIS_PORT: {{ .Values.redis.service.port | quote }}
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: "{{ include "orderflow.fullname" . }}-kafka:{{ .Values.kafka.service.port }}"
+  ORDERFLOW_DYNAMODB_ENDPOINT: "http://{{ include "orderflow.fullname" . }}-localstack:{{ .Values.localstack.service.port }}"
